@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Post Website with Ads</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    :root {
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d4d4d8;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --blue-500: #2563eb;
+      --blue-600: #1d4ed8;
+      --green-500: #22c55e;
+      --red-500: #ef4444;
+      --red-600: #dc2626;
+      --indigo-500: #6366f1;
+      --indigo-600: #4f46e5;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--gray-50);
+      min-height: 100vh;
+      color: var(--gray-900);
+      margin: 0;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .main-content {
+      flex: 1;
+      background-color: white;
+      border-radius: 1rem;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+    }
+    .post-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .post-form-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .post-form-table td {
+      padding: 0.5rem;
+      vertical-align: top;
+    }
+    .post-form-table .textarea-cell {
+      width: 70%;
+    }
+    .post-form-table .file-input-cell {
+      width: 30%;
+    }
+    .text-2xl {
+      font-size: 1.75rem;
+      line-height: 2.25rem;
+      font-weight: 700;
+    }
+    .text-gray-800 {
+      color: var(--gray-800);
+    }
+    .mb-6 {
+      margin-bottom: 1.5rem;
+    }
+    .relative {
+      position: relative;
+    }
+    .w-full {
+      width: 100%;
+    }
+    .p-4 {
+      padding: 1rem;
+    }
+    .border {
+      border-width: 1px;
+    }
+    .border-gray-300 {
+      border-color: var(--gray-300);
+    }
+    .rounded-lg {
+      border-radius: 0.5rem;
+    }
+    .focus\:outline-none:focus {
+      outline: none;
+    }
+    .focus\:ring-2:focus {
+      --tw-ring-offset-width: 2px;
+      box-shadow: 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-color);
+    }
+    .focus\:ring-blue-500:focus {
+      --tw-ring-color: var(--blue-500);
+    }
+    .focus\:border-transparent:focus {
+      border-color: transparent;
+    }
+    .px-8 {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+    .py-3 {
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+    .bg-gray-800 {
+      background-color: var(--gray-800);
+    }
+    .text-white {
+      color: white;
+    }
+    .hover\:bg-gray-700:hover {
+      background-color: var(--gray-700);
+    }
+    .transition-colors {
+      transition-property: background-color, border-color, color;
+      transition-duration: 0.3s;
+    }
+    .font-medium {
+      font-weight: 500;
+    }
+    .space-y-6 > * + * {
+      margin-top: 1.5rem;
+    }
+    .ad-placeholder {
+      background-color: var(--gray-100);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border-radius: 0.5rem;
+      text-align: center;
+      border: 1px dashed var(--gray-300);
+      font-weight: 500;
+    }
+    .text-gray-600 {
+      color: var(--gray-600);
+    }
+    .post {
+      animation: fadeIn 0.5s ease-in-out;
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--gray-200);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .post:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .text-base {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+    .mt-3 {
+      margin-top: 0.75rem;
+    }
+    .text-sm {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+    .text-gray-500 {
+      color: var(--gray-500);
+    }
+    .max-h-96 {
+      max-height: 24rem;
+    }
+    .object-cover {
+      object-fit: cover;
+    }
+    .flex {
+      display: flex;
+    }
+    .gap-4 {
+      gap: 1rem;
+    }
+    .items-center {
+      align-items: center;
+    }
+    .justify-end {
+      justify-content: flex-end;
+    }
+    .py-2 {
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+    .px-4 {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .bg-blue-500 {
+      background-color: var(--blue-500);
+    }
+    .hover\:bg-blue-600:hover {
+      background-color: var(--blue-600);
+    }
+    .text-blue-500 {
+      color: var(--blue-500);
+    }
+    .hover\:text-blue-600:hover {
+      color: var(--blue-600);
+    }
+    .mt-4 {
+      margin-top: 1rem;
+    }
+    .space-y-4 > * + * {
+      margin-top: 1rem;
+    }
+    .border-t {
+      border-top-width: 1px;
+    }
+    .pt-4 {
+      padding-top: 1rem;
+    }
+    .bg-gray-100 {
+      background-color: var(--gray-100);
+    }
+    .text-green-500 {
+      color: var(--green-500);
+    }
+    .text-red-500 {
+      color: var(--red-500);
+    }
+    .opacity-0 {
+      opacity: 0;
+    }
+    .opacity-100 {
+      opacity: 1;
+    }
+    .transition-opacity {
+      transition-property: opacity;
+      transition-duration: 0.3s;
+    }
+    .ml-2 {
+      margin-left: 0.5rem;
+    }
+    .interaction-button {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 9999px;
+      background-color: var(--gray-100);
+      color: var(--gray-600);
+      font-weight: 500;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid var(--gray-200);
+    }
+    .interaction-button:hover {
+      background-color: var(--gray-200);
+      color: var(--gray-800);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transform: scale(1.05);
+    }
+    .like-button:hover {
+      color: var(--red-500);
+      border-color: var(--red-500);
+    }
+    .comment-button:hover {
+      color: var(--indigo-500);
+      border-color: var(--indigo-500);
+    }
+    .share-button:hover {
+      color: var(--blue-500);
+      border-color: var(--blue-500);
+    }
+    .delete-button {
+      color: var(--red-500);
+      border-color: var(--red-500);
+      padding: 0.75rem;
+      min-width: 44px;
+      min-height: 44px;
+    }
+    .delete-button:hover {
+      background-color: var(--red-500);
+      color: white;
+      transform: scale(1.05);
+    }
+    .views-span {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gray-500);
+      font-size: 0.875rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--gray-100);
+      border-radius: 9999px;
+      border: 1px solid var(--gray-200);
+    }
+    .pl-4 {
+      padding-left: 1rem;
+    }
+    .border-l {
+      border-left-width: 2px;
+    }
+    .border-gray-200 {
+      border-color: var(--gray-200);
+    }
+    .reply-section {
+      display: none;
+      margin-top: 0.5rem;
+    }
+    .reply-section.active {
+      display: block;
+    }
+    header {
+      background: linear-gradient(to right, var(--gray-800), var(--gray-700));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 0;
+    }
+    footer {
+      background: linear-gradient(to right, var(--gray-800), var(--gray-700));
+      padding: 1rem 0;
+    }
+    @media (max-width: 640px) {
+      .main-content {
+        padding: 1rem;
+      }
+      .post {
+        padding: 1rem;
+      }
+      .interaction-button {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+      }
+      .delete-button {
+        padding: 0.5rem;
+        min-width: 36px;
+        min-height: 36px;
+      }
+      .flex {
+        flex-direction: row;
+        gap: 0.5rem;
+      }
+      .gap-4 {
+        gap: 0.5rem;
+      }
+      .post-form button {
+        width: 100%;
+      }
+      .comment-section .flex {
+        flex-direction: column;
+      }
+      .reply-section .flex {
+        flex-direction: column;
+      }
+      .post-form-table td {
+        display: block;
+        width: 100%;
+      }
+      .post-form-table .textarea-cell,
+      .post-form-table .file-input-cell {
+        width: 100%;
+      }
+      .custom-textarea, .file-input-label {
+        height: 120px;
+        padding: 0.75rem;
+        font-size: 0.875rem;
+      }
+      .custom-textarea-label {
+        top: 0.75rem;
+        left: 0.75rem;
+        font-size: 0.7rem;
+      }
+      .custom-textarea:focus + .custom-textarea-label,
+      .custom-textarea:not(:placeholder-shown) + .custom-textarea-label {
+        transform: translateY(-2rem) scale(0.9);
+      }
+    }
+    @media (min-width: 768px) {
+      .md\:w-auto {
+        width: auto;
+      }
+    }
+    .custom-textarea {
+      transition: all 0.3s ease;
+      resize: vertical;
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      background-color: var(--gray-50);
+      height: 180px;
+      box-sizing: border-box;
+      width: 100%;
+      border: 1px solid var(--gray-300);
+    }
+    .custom-textarea:focus {
+      box-shadow: 0 0 0 2px var(--blue-500);
+      border-color: var(--blue-500);
+    }
+    .custom-textarea::placeholder {
+      color: var(--gray-400);
+      font-weight: 400;
+      font-size: 1rem;
+    }
+    .custom-textarea-label {
+      transition: all 0.2s ease;
+      transform-origin: top left;
+      pointer-events: none;
+      background-color: white;
+      padding: 0 0.5rem;
+      color: var(--gray-500);
+      font-size: 0.75rem;
+      position: absolute;
+      top: 1.25rem;
+      left: 1.25rem;
+    }
+    .custom-textarea:focus + .custom-textarea-label,
+    .custom-textarea:not(:placeholder-shown) + .custom-textarea-label {
+      transform: translateY(-2.5rem) scale(0.9);
+      color: var(--blue-500);
+      font-weight: 500;
+    }
+    .custom-file-input {
+      display: none;
+    }
+    .file-input-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background-color: var(--gray-50);
+      border: 2px dashed var(--gray-300);
+      border-radius: 0.75rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      height: 180px;
+      box-sizing: border-box;
+      width: 100%;
+    }
+    .file-input-label:hover, .file-input-label.dragover {
+      background-color: var(--gray-100);
+      border-color: var(--blue-500);
+      color: var(--gray-800);
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+    }
+    .image-preview {
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 0.75rem;
+      margin-top: 0.75rem;
+      display: none;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .image-preview-caption {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      text-align: center;
+    }
+    .action-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .action-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    .action-button:active {
+      transform: scale(0.98);
+    }
+    .action-button:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--blue-500);
+    }
+    .comment-submit-button {
+      background-color: var(--indigo-500);
+      color: white;
+    }
+    .comment-submit-button:hover {
+      background-color: var(--indigo-600);
+    }
+    .reply-button {
+      background-color: var(--gray-100);
+      color: var(--gray-600);
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .reply-button:hover {
+      background-color: var(--gray-200);
+      color: var(--indigo-600);
+      transform: scale(1.03);
+      box-shadow: 0 3px 5px rgba(0, 0, 0, 0.15);
+    }
+    .reply-button:active {
+      transform: scale(0.98);
+    }
+    .reply-button:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--indigo-500);
+    }
+    .modal {
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.5);
+      display: none;
+      animation: fadeInModal 0.3s ease-in-out;
+    }
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-content {
+      background: linear-gradient(to bottom, white, var(--gray-50));
+      margin: 15% auto;
+      padding: 1.5rem;
+      border: none;
+      width: 80%;
+      max-width: 350px;
+      text-align: center;
+      border-radius: 0.75rem;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      animation: slideIn 0.3s ease-in-out;
+    }
+    @keyframes slideIn {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-button {
+      padding: 0.75rem 1.5rem;
+      margin: 0.5rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 600;
+    }
+    .modal-yes {
+      background-color: var(--red-500);
+      color: white;
+    }
+    .modal-yes:hover {
+      background-color: var(--red-600);
+      transform: scale(1.05);
+    }
+    .modal-no {
+      background-color: var(--gray-200);
+      color: var(--gray-800);
+    }
+    .modal-no:hover {
+      background-color: var(--gray-300);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header class="bg-gray-800 text-white">
+    <h1 class="text-3xl font-bold md:text-4xl">Social Post Hub</h1>
+  </header>
+
+  <div class="container">
+    <div class="main-content">
+      <h2 class="text-2xl mb-6 text-gray-800">Create a Post</h2>
+      <div class="post-form space-y-8">
+        <table class="post-form-table">
+          <tr>
+            <td class="textarea-cell">
+              <div class="relative">
+                <textarea id="postText" rows="5" class="custom-textarea" placeholder="Type your thoughts here..."></textarea>
+                <label for="postText" class="custom-textarea-label">What's on your mind?</label>
+              </div>
+            </td>
+            <td class="file-input-cell">
+              <div>
+                <input type="file" id="postImage" accept="image/*" class="custom-file-input">
+                <label for="postImage" class="file-input-label">Drag & drop an image or tap to upload</label>
+                <img id="imagePreview" class="image-preview w-full" alt="Image preview">
+                <p id="imagePreviewCaption" class="image-preview-caption" style="display: none;">Selected image preview</p>
+              </div>
+            </td>
+          </tr>
+        </table>
+        <button onclick="submitPost()" class="action-button bg-gray-800 text-white">Post</button>
+      </div>
+      <div class="ad-placeholder">
+        <p class="text-gray-600">[Ad Space - Insert Google AdSense Code Here]</p>
+      </div>
+      <h2 class="text-2xl mb-6 text-gray-800">Posts</h2>
+      <div id="postsContainer" class="space-y-6"></div>
+    </div>
+  </div>
+
+  <footer class="bg-gray-800 text-white"></footer>
+
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <p class="text-gray-800 font-medium">Are you sure you want to delete this?</p>
+      <button id="confirmYes" class="modal-button modal-yes">Yes</button>
+      <button id="confirmNo" class="modal-button modal-no">No</button>
+    </div>
+  </div>
+
+  <script>
+    // Generate unique ID for posts, comments, or users
+    function generateId() {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+        const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+
+    // Initialize or retrieve user ID
+    let userId = localStorage.getItem('userId');
+    if (!userId) {
+      userId = generateId();
+      localStorage.setItem('userId', userId);
+    }
+
+    // Setup event listeners on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadPosts();
+      setupFileInput();
+    });
+
+    // Configure file input for drag-and-drop and click
+    function setupFileInput() {
+      const fileInput = document.getElementById('postImage');
+      const fileLabel = document.querySelector('.file-input-label');
+      const imagePreview = document.getElementById('imagePreview');
+      const imagePreviewCaption = document.getElementById('imagePreviewCaption');
+
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files[0]) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            imagePreview.src = e.target.result;
+            imagePreview.style.display = 'block';
+            imagePreviewCaption.style.display = 'block';
+          };
+          reader.readAsDataURL(fileInput.files[0]);
+        } else {
+          imagePreview.style.display = 'none';
+          imagePreviewCaption.style.display = 'none';
+        }
+      });
+
+      fileLabel.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        fileLabel.classList.add('dragover');
+      });
+
+      fileLabel.addEventListener('dragleave', () => {
+        fileLabel.classList.remove('dragover');
+      });
+
+      fileLabel.addEventListener('drop', (e) => {
+        e.preventDefault();
+        fileLabel.classList.remove('dragover');
+        fileInput.files = e.dataTransfer.files;
+        fileInput.dispatchEvent(new Event('change'));
+      });
+    }
+
+    // Submit a new post
+    function submitPost() {
+      const postText = document.getElementById('postText').value;
+      const postImage = document.getElementById('postImage').files[0];
+      if (!postText && !postImage) return;
+
+      const posts = JSON.parse(localStorage.getItem('posts') || '[]');
+      const post = {
+        id: generateId(),
+        text: postText,
+        timestamp: new Date().toLocaleString(),
+        image: null,
+        likes: [],
+        comments: [],
+        views: 0,
+        userId: userId
+      };
+
+      if (postImage) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          post.image = e.target.result;
+          posts.push(post);
+          localStorage.setItem('posts', JSON.stringify(posts));
+          loadPosts();
+          document.getElementById('imagePreview').style.display = 'none';
+          document.getElementById('imagePreviewCaption').style.display = 'none';
+        };
+        reader.readAsDataURL(postImage);
+      } else {
+        posts.push(post);
+        localStorage.setItem('posts', JSON.stringify(posts));
+        loadPosts();
+        document.getElementById('imagePreview').style.display = 'none';
+        document.getElementById('imagePreviewCaption').style.display = 'none';
+      }
+
+      document.getElementById('postText').value = '';
+      document.getElementById('postImage').value = '';
+    }
+
+    // Load and display all posts
+    function loadPosts() {
+      const postsContainer = document.getElementById('postsContainer');
+      let posts = JSON.parse(localStorage.getItem('posts') || '[]');
+      const viewedPosts = JSON.parse(sessionStorage.getItem('viewedPosts') || '[]');
+
+      posts = posts.map(post => ({
+        ...post,
+        likes: post.likes || [],
+        comments: (post.comments || []).map(comment => ({
+          ...comment,
+          replies: comment.replies || [],
+          userId: comment.userId || 'anonymous'
+        })),
+        views: post.views || 0,
+        userId: post.userId || 'anonymous'
+      }));
+
+      postsContainer.innerHTML = '';
+      posts.reverse().forEach(post => {
+        if (!viewedPosts.includes(post.id)) {
+          post.views += 1;
+          viewedPosts.push(post.id);
+          sessionStorage.setItem('viewedPosts', JSON.stringify(viewedPosts));
+        }
+
+        const isLiked = post.likes.includes(userId);
+        const postElement = document.createElement('div');
+        postElement.className = 'post';
+        postElement.innerHTML = `
+          <div class="flex justify-end">
+            <button onclick="confirmDelete('post', '${post.id}')" class="interaction-button delete-button" aria-label="Delete post"><i class="fas fa-trash"></i></button>
+          </div>
+          <p class="text-gray-800 text-base">${post.text || ''}</p>
+          ${post.image ? `<img src="${post.image}" alt="Posted image" class="w-full h-auto rounded-lg mt-3 max-h-96 object-cover">` : ''}
+          <p class="text-sm text-gray-500 mt-3">Posted on: ${post.timestamp}</p>
+          <div class="flex gap-4 items-center mt-3 flex-wrap">
+            <button onclick="toggleLike('${post.id}')" class="interaction-button like-button" aria-label="Like post, ${post.likes.length} likes">
+              <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i>
+              <span>${post.likes.length}</span>
+            </button>
+            <button onclick="focusComment('${post.id}')" class="interaction-button comment-button" aria-label="Comment on post, ${post.comments.length} comments">
+              <i class="far fa-comment"></i>
+              <span>${post.comments.length}</span>
+            </button>
+            <button onclick="sharePost('${post.id}', this)" class="interaction-button share-button" aria-label="Share post">
+              <i class="far fa-share-square"></i>
+              <span class="copy-feedback text-green-500 opacity-0 transition-opacity ml-2">Copied!</span>
+            </button>
+            <span class="views-span" aria-label="${post.views} views">
+              <i class="far fa-eye"></i>
+              <span>${post.views}</span>
+            </span>
+          </div>
+          <div class="comment-section mt-4 border-t pt-4 space-y-4">
+            <div class="flex gap-2 flex-col sm:flex-row">
+              <input type="text" id="comment-${post.id}" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Add a comment..." aria-label="Comment input for post">
+              <button onclick="addComment('${post.id}')" class="action-button comment-submit-button" aria-label="Submit comment">Comment</button>
+            </div>
+            <div id="comments-${post.id}" class="space-y-4">
+              ${post.comments.map((comment, commentIndex) => `
+                <div class="bg-gray-100 p-3 rounded-lg">
+                  <div class="flex justify-end">
+                    ${comment.userId === userId ? `<button onclick="confirmDelete('comment', '${post.id}', ${commentIndex})" class="interaction-button delete-button" aria-label="Delete comment"><i class="fas fa-trash"></i></button>` : ''}
+                  </div>
+                  <p class="text-gray-800 text-sm">${comment.text}</p>
+                  <p class="text-xs text-gray-500">${comment.timestamp}</p>
+                  <button onclick="showReplyInput('${post.id}', ${commentIndex})" class="reply-button mt-2" aria-label="Reply to comment">Reply</button>
+                  <div id="reply-section-${post.id}-${commentIndex}" class="reply-section pl-4 border-l border-gray-200">
+                    <div class="flex gap-2 mt-2 flex-col sm:flex-row">
+                      <input type="text" id="reply-${post.id}-${commentIndex}" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Add a reply..." aria-label="Reply input for comment">
+                      <button onclick="addReply('${post.id}', ${commentIndex})" class="action-button comment-submit-button" aria-label="Submit reply">Submit Reply</button>
+                    </div>
+                    <div class="space-y-2 mt-2">
+                      ${comment.replies.map((reply, replyIndex) => `
+                        <div class="bg-gray-50 p-2 rounded-lg">
+                          <div class="flex justify-end">
+                            ${reply.userId === userId ? `<button onclick="confirmDelete('reply', '${post.id}', ${commentIndex}, ${replyIndex})" class="interaction-button delete-button" aria-label="Delete reply"><i class="fas fa-trash"></i></button>` : ''}
+                          </div>
+                          <p class="text-gray-800 text-sm">${reply.text}</p>
+                          <p class="text-xs text-gray-500">${reply.timestamp}</p>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        postsContainer.appendChild(postElement);
+      });
+
+      localStorage.setItem('posts', JSON.stringify(posts.reverse()));
+    }
+
+    // Toggle like status for a post
+    function toggleLike(postId) {
+      const posts = JSON.parse(localStorage.getItem('posts') || '[]');
+      const post = posts.find(p => p.id === postId);
+      if (post) {
+        post.likes = post.likes || [];
+        const isLiked = post.likes.includes(userId);
+        if (isLiked) {
+          post.likes = post.likes.filter(id => id !== userId);
+        } else {
+          post.likes.push(userId);
+        }
+        localStorage.setItem('posts', JSON.stringify(posts));
+        loadPosts();
+      }
+    }
+
+    // Add a comment to a post
+    function addComment(postId) {
+      const commentInput = document.getElementById(`comment-${postId}`);
+      const commentText = commentInput.value.trim();
+      if (!commentText) return;
+
+      const posts = JSON.parse(localStorage.getItem('posts') || '[]');
+      const post = posts.find(p => p.id === postId);
+      if (post) {
+        post.comments = post.comments || [];
+        post.comments.push({
+          text: commentText,
+          timestamp: new Date().toLocaleString(),
+          replies: [],
+          userId: userId
+        });
+        localStorage.setItem('posts', JSON.stringify(posts));
+        loadPosts();
+        commentInput.value = '';
+      }
+    }
+
+    // Show delete confirmation modal
+    function confirmDelete(type, postId, commentIndex = null, replyIndex = null) {
+      const modal = document.getElementById('confirmModal');
+      modal.style.display = 'block';
+
+      document.getElementById('confirmYes').onclick = () => {
+        deleteItem(type, postId, commentIndex, replyIndex);
+        modal.style.display = 'none';
+      };
+
+      document.getElementById('confirmNo').onclick = () => {
+        modal.style.display = 'none';
+      };
+    }
+
+    // Delete a post, comment, or reply
+    function deleteItem(type, postId, commentIndex, replyIndex) {
+      const posts = JSON.parse(localStorage.getItem('posts') || '[]');
+      const post = posts.find(p => p.id === postId);
+
+      if (!post) {
+        console.warn(`Post with ID ${postId} not found`);
+        return;
+      }
+
+      if (type === 'post') {
+        const index = posts.findIndex(p => p.id === postId);
+        if (index !== -1) {
+          posts.splice(index, 1);
+        }
+      } else if (type === 'comment') {
+        if (post.comments && commentIndex != null && post.comments[commentIndex]) {
+          post.comments.splice(commentIndex, 1);
+        }
+      } else if (type === 'reply') {
+        if (post.comments && post.comments[commentIndex] && post.comments[commentIndex].replies && replyIndex != null) {
+          post.comments[commentIndex].replies.splice(replyIndex, 1);
+        }
+      }
+
+      localStorage.setItem('posts', JSON.stringify(posts));
+      loadPosts();
+    }
+
+    // Focus the comment input field
+    function focusComment(postId) {
+      document.getElementById(`comment-${postId}`).focus();
+    }
+
+    // Show or hide reply input section
+    function showReplyInput(postId, commentIndex) {
+      const replySection = document.getElementById(`reply-section-${postId}-${commentIndex}`);
+      replySection.classList.toggle('active');
+      if (replySection.classList.contains('active')) {
+        document.getElementById(`reply-${postId}-${commentIndex}`).focus();
+      }
+    }
+
+    // Add a reply to a comment
+    function addReply(postId, commentIndex) {
+      const replyInput = document.getElementById(`reply-${postId}-${commentIndex}`);
+      const replyText = replyInput.value.trim();
+      if (!replyText) return;
+
+      const posts = JSON.parse(localStorage.getItem('posts') || '[]');
+      const post = posts.find(p => p.id === postId);
+      if (post && post.comments[commentIndex]) {
+        post.comments[commentIndex].replies = post.comments[commentIndex].replies || [];
+        post.comments[commentIndex].replies.push({
+          text: replyText,
+          timestamp: new Date().toLocaleString(),
+          userId: userId
+        });
+        localStorage.setItem('posts', JSON.stringify(posts));
+        loadPosts();
+        replyInput.value = '';
+        document.getElementById(`reply-section-${postId}-${commentIndex}`).classList.remove('active');
+      }
+    }
+
+    // Share a post via clipboard
+    function sharePost(postId, buttonElement) {
+      const shareUrl = `${window.location.href}#post-${postId}`;
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        const feedback = buttonElement.querySelector('.copy-feedback');
+        feedback.classList.remove('opacity-0');
+        feedback.classList.add('opacity-100');
+        setTimeout(() => {
+          feedback.classList.remove('opacity-100');
+          feedback.classList.add('opacity-0');
+        }, 2000);
+      }).catch(() => {
+        alert('Failed to copy link. Share this URL: ' + shareUrl);
+      });
+    }
+  </script>
+</body>
+</html>
